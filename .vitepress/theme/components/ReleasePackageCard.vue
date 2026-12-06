@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useId } from 'vue'
-import { minimumLinuxKernel, type ReleasePackage } from '../../downloads'
+import { browserDownloadPlatform, minimumLinuxKernel, type ReleasePackage } from '../../downloads'
 import DownloadAssets from './DownloadAssets.vue'
 
 const props = defineProps<{
@@ -54,6 +54,7 @@ function restorePlatform() {
   document.getElementById(anchor)?.scrollIntoView({ block: 'start' })
 }
 onMounted(() => {
+  chosenPlatform.value = browserDownloadPlatform(navigator)
   if (props.latest && props.edition === 'collector') {
     restorePlatform()
     window.addEventListener('hashchange', restorePlatform)

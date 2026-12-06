@@ -24,6 +24,18 @@ const architectures = ['x86_64', 'arm64', 'loong64', 'Universal'] as const
 type Platform = typeof platforms[number]
 type Architecture = typeof architectures[number]
 
+export function browserDownloadPlatform(browser: Navigator & { userAgentData?: { platform?: string } }): Platform | undefined {
+  const hint = browser.userAgentData?.platform
+  if (hint) return platforms.find(platform => platform.toLowerCase() === hint.toLowerCase())
+
+  const ua = browser.userAgent
+  if (/Android/i.test(ua)) return 'Android'
+  if (/Windows NT/i.test(ua)) return 'Windows'
+  // iPadOS can send a Macintosh desktop user agent.
+  if (/Macintosh/i.test(ua) && browser.maxTouchPoints < 2) return 'macOS'
+  if (/Linux/i.test(ua) && !/CrOS/i.test(ua)) return 'Linux'
+}
+
 export type ReleasePackage = {
   edition: 'collector' | 'desktop' | 'web'
   platform: Platform
