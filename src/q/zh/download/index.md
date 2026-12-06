@@ -21,6 +21,12 @@ onMounted(async () => {
 
 # eCaptureQ 下载
 
+<span id="packages"></span>
+
+<ReleaseDownloads product="ecaptureQ" />
+
+## 安装与校验 {#installation}
+
 <DownloadIntro product="ecaptureQ" locale="zh">
 
 **eCaptureQ 是图形化分析程序。** 连接 eCapture 数据源，在三栏界面中筛选、搜索和关联消息，查看请求、响应与消息详情。
@@ -32,7 +38,3 @@ onMounted(async () => {
 本页从发布 API 读取**最近最多 5 个正式版本**；不足 5 个时显示实际数量。更多历史版本和预发布版本见 [官方 Releases](https://github.com/gojue/ecaptureQ/releases)。安装教程与截图的版本基线见 [适用范围](/q/zh/install/#version)。
 
 中文下载使用 CDN，每个文件都保留 GitHub 官方直链；镜像尚未同步或无法下载时，请选择旁边的 **GitHub**。下载包应与同一发布版本的校验文件一起核对。
-
-<span id="packages"></span>
-
-<ReleaseDownloads product="ecaptureQ" />

@@ -11,6 +11,10 @@ import DownloadIntro from '@theme/components/DownloadIntro.vue'
 
 # eCapture 下载
 
+<ReleaseDownloads />
+
+## 安装与校验 {#installation}
+
 <DownloadIntro product="ecapture" locale="zh">
 
 **eCapture 是命令行采集工具。** 在受支持的 Linux 或 Android 设备上运行，通过 eBPF 捕获 TLS 明文。可直接在终端查看捕获结果与运行日志，也可将输出写入文件，供后续分析。
@@ -23,8 +27,6 @@ import DownloadIntro from '@theme/components/DownloadIntro.vue'
 
 ## Docker 镜像 {#docker}
 
-v2.12.0 的官方 Docker 镜像支持 **linux/amd64** 和 **linux/arm64**。在 **linux/loong64** 上，请选用下方的 tar 压缩包或 Debian 软件包。[Docker Hub — gojue/ecapture](https://hub.docker.com/r/gojue/ecapture) · [镜像构建平台](https://github.com/gojue/ecapture/blob/v2.12.0/.github/workflows/release.yml#L194)
+v2.12.0 的官方 Docker 镜像支持 **linux/amd64** 和 **linux/arm64**。在 **linux/loong64** 上，请选用对应版本的 tar 压缩包或 Debian 软件包。[Docker Hub — gojue/ecapture](https://hub.docker.com/r/gojue/ecapture) · [镜像构建平台](https://github.com/gojue/ecapture/blob/v2.12.0/.github/workflows/release.yml#L194)
 
 容器使用宿主机内核，运行采集器需要加载探针和观测目标接口的权限。[Docker 部署说明](https://github.com/gojue/ecapture/blob/v2.12.0/README.md#docker-image)
-
-<ReleaseDownloads />

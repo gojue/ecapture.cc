@@ -130,8 +130,13 @@ if (!sourceOnly) {
     const nav = document.querySelector('.VPNavBarMenu');
     assert(nav, 'Missing primary navigation');
     const children = [...nav.children].filter(element => !element.classList.contains('visually-hidden'));
-    const labels = children.map(element => element.querySelector('.nav-dropdown-trigger')?.textContent.replace('⌄', '').trim() || element.textContent.trim());
+    const labels = children.map(element => (element.querySelector('.nav-dropdown-label') || element).textContent.trim());
     assert.deepEqual(labels, primaryLabels(zh));
+    const descriptions = children.map(element => element.querySelector('.nav-product-description')?.textContent.trim());
+    assert.deepEqual(descriptions, [
+      ...(zh ? ['命令行采集', '图形化分析', 'SDK 集成'] : ['CLI capture', 'Graphical analysis', 'SDK integration']),
+      undefined, undefined,
+    ]);
     assert.equal(children[4].getAttribute('href'), 'https://www.cnxct.com');
     const links = element => [...element.querySelectorAll('.nav-dropdown-links a')].map(link => link.getAttribute('href'));
     assert.equal(children[0].querySelector('.nav-dropdown-link')?.getAttribute('href'), `/${locale}/overview/`);

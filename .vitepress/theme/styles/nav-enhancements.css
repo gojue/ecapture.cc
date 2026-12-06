@@ -21,6 +21,8 @@ html .VPNavBarMenu :is(.VPNavBarMenuLink, .nav-dropdown-trigger):is(:hover, :foc
   color:var(--ec-accent);
   background:var(--ec-accent-soft);
 }
+html .VPNavBarMenu .nav-dropdown-trigger:has(.nav-product-description) { height:44px; }
+.nav-product-description { color:var(--ec-muted); font-size:12px; font-weight:400; line-height:1.25; }
 html .VPNavBarMenuLink.active { color:var(--ec-accent); }
 html .VPNavScreen { background:var(--ec-bg); }
 html .VPNavBarTitle:hover { opacity:1; }

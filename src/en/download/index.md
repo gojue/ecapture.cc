@@ -11,6 +11,10 @@ import DownloadIntro from '@theme/components/DownloadIntro.vue'
 
 # eCapture Download
 
+<ReleaseDownloads />
+
+## Installation and verification {#installation}
+
 <DownloadIntro product="ecapture" locale="en">
 
 **eCapture is a command-line capture tool.** Run it on a supported Linux or Android machine to capture TLS plaintext with eBPF. View captured results and operational logs directly in your terminal, or write output to files for later analysis.
@@ -23,8 +27,6 @@ This page reads **up to the 5 most recent stable releases** from the release API
 
 ## Docker image {#docker}
 
-The official v2.12.0 Docker image is built for **linux/amd64** and **linux/arm64**. On **linux/loong64**, choose the release tarball or Debian package below. [Docker Hub — gojue/ecapture](https://hub.docker.com/r/gojue/ecapture) · [Image build platforms](https://github.com/gojue/ecapture/blob/v2.12.0/.github/workflows/release.yml#L194)
+The official v2.12.0 Docker image is built for **linux/amd64** and **linux/arm64**. On **linux/loong64**, choose the release tarball or Debian package. [Docker Hub — gojue/ecapture](https://hub.docker.com/r/gojue/ecapture) · [Image build platforms](https://github.com/gojue/ecapture/blob/v2.12.0/.github/workflows/release.yml#L194)
 
 The container uses the host kernel and needs permission to load probes and observe the selected interface. [Docker setup instructions](https://github.com/gojue/ecapture/blob/v2.12.0/README.md#docker-image)
-
-<ReleaseDownloads />

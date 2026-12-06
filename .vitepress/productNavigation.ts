@@ -5,9 +5,9 @@ type Locale = 'en' | 'zh'
 type PageEntry = readonly [slug: string, en: string, zh: string]
 
 const products = {
-  collector: { name: 'eCapture', repo: 'ecapture' },
-  q: { name: 'eCaptureQ', repo: 'ecaptureQ' },
-  decryptor: { name: 'Decryptor', repo: 'ecapture_decryptor' },
+  collector: { name: 'eCapture', repo: 'ecapture', description: { en: 'CLI capture', zh: '命令行采集' } },
+  q: { name: 'eCaptureQ', repo: 'ecaptureQ', description: { en: 'Graphical analysis', zh: '图形化分析' } },
+  decryptor: { name: 'Decryptor', repo: 'ecapture_decryptor', description: { en: 'SDK integration', zh: 'SDK 集成' } },
 } as const
 
 export function productForPath(path: string) {
@@ -15,8 +15,11 @@ export function productForPath(path: string) {
   return prefix === 'q' || prefix === 'decryptor' ? products[prefix] : products.collector
 }
 
-export function productMenuId(name: string) {
-  return Object.entries(products).find(([, product]) => product.name === name)?.[0]
+export function productMenu(name: string | undefined, lang: string) {
+  const entry = Object.entries(products).find(([, product]) => product.name === name)
+  if (!entry) return
+  const [id, product] = entry
+  return { id, description: product.description[lang.startsWith('zh') ? 'zh' : 'en'] }
 }
 
 export const productPages = [

@@ -5,6 +5,7 @@ import { useRoute } from 'vitepress'
 defineProps<{
   id: string
   text: string
+  description?: string
   links: { text: string; link: string }[]
   href?: string
   toggleLabel?: string
@@ -60,7 +61,10 @@ watch(() => route.path, () => close())
     @keydown.esc="close($event)"
   >
     <div class="nav-dropdown-trigger">
-      <a v-if="href" class="nav-dropdown-link" :href="href" @click="close()">{{ text }}</a>
+      <a v-if="href" class="nav-dropdown-link" :href="href" @click="close()">
+        <span class="nav-dropdown-label">{{ text }}</span>
+        <span v-if="description" class="nav-product-description">{{ description }}</span>
+      </a>
       <button
         ref="toggle"
         type="button"
@@ -72,7 +76,7 @@ watch(() => route.path, () => close())
         @click="toggleMenu"
         @keydown.down.prevent="focusFirst"
       >
-        <span v-if="!href">{{ text }}</span>
+        <span v-if="!href" class="nav-dropdown-label">{{ text }}</span>
         <span class="nav-dropdown-chevron" aria-hidden="true">⌄</span>
       </button>
     </div>
@@ -92,7 +96,7 @@ watch(() => route.path, () => close())
   font-weight:500;
 }
 .nav-dropdown-trigger { gap:2px; }
-.nav-dropdown-link { display:flex; align-items:center; height:100%; padding-left:10px; color:inherit; white-space:nowrap; }
+.nav-dropdown-link { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; height:100%; padding-left:10px; color:inherit; line-height:1.25; white-space:nowrap; }
 .nav-dropdown.active .nav-dropdown-trigger { color:var(--ec-accent); }
 .nav-dropdown-toggle {
   display:flex;
