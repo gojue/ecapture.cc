@@ -8,7 +8,7 @@
 | --- | --- |
 | `package.json` | Node 脚本与依赖；要求 Node.js ≥ 22，`preinstall` 要求使用 pnpm |
 | `.vitepress/config.mts` | VitePress 配置、双语 locale、Mermaid、构建与主题设置；`srcDir` 为 `src/`，输出为 `dist/` |
-| `src/index.md`、`src/zh/index.md` | 手工维护的英文根首页 `/`、中文首页 `/zh/`；嵌入 Vue 首页组件、`ProjectOverview.vue` 与图片轮播 |
+| `src/index.md`、`src/zh/index.md` | 手工维护的英文根首页 `/`、中文首页 `/zh/`；嵌入 Vue 首页组件、`ProjectOverview.vue` 与 `CaptureShowcase.vue` 实拍演示 |
 | `src/en/`、`src/zh/` | 正文章节；同名路径成对翻译，英文正文 URL 为 `/en/...`，中文为 `/zh/...` |
 | `src/en/overview/index.md`、`src/zh/overview/index.md` | 手工维护的 eCapture 产品概览；由 `productNavigation.ts` 组合导航，同步 Wiki 时备份保留 |
 | `src/en/download/index.md`、`src/zh/download/index.md` | 手工维护的下载页，浏览器端获取 eCapture releases；中文页使用镜像/CDN 地址 |
