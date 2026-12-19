@@ -11,6 +11,7 @@ import Home from '@theme/components/HomeZh.vue'
 import CaptureShowcase from '@theme/components/CaptureShowcase.vue'
 import ProjectOverview from '@theme/components/ProjectOverview.vue'
 import EcaptureQIntro from '@theme/components/EcaptureQIntro.vue'
+import HomeDemo from '@theme/components/HomeDemo.vue'
 import { fetchReleaseTag } from './../../.vitepress/githubReleases'
 
 let releaseRequest
@@ -23,5 +24,8 @@ onUnmounted(() => releaseRequest?.abort())
 
 <Home />
 <ProjectOverview locale="zh" />
-<EcaptureQIntro locale="zh" />
-<CaptureShowcase locale="zh" />
+<div class="ec-home-sections">
+  <EcaptureQIntro locale="zh" />
+  <HomeDemo locale="zh" />
+  <CaptureShowcase locale="zh" />
+</div>

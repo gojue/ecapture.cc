@@ -1,7 +1,5 @@
 .capture-showcase {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 36px 48px;
+  padding-bottom: 48px;
   color: var(--ec-ink);
   scroll-margin-top: 100px;
 }
@@ -229,10 +227,6 @@
 }
 
 @media (max-width: 760px) {
-  .capture-showcase {
-    padding-inline: clamp(16px, 4vw, 24px);
-  }
-
   .scene-tabs {
     gap: 0 12px;
     margin-bottom: 16px;

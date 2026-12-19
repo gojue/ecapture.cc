@@ -100,6 +100,8 @@ body { background: var(--ec-bg); color: var(--ec-ink); }
 :focus-visible { outline: 2px solid var(--ec-accent); outline-offset: 4px; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button, a { touch-action: manipulation; }
+.ec-home-sections { max-width: 1320px; margin-inline: auto; padding-inline: 36px; }
+@media (max-width: 760px) { .ec-home-sections { padding-inline: 24px; } }
 .ec-eyebrow { font-family: var(--vt-font-family-mono); font-size: 11px; line-height: 1.6; letter-spacing: .13em; color: var(--ec-muted); text-transform: uppercase; }
 .ec-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border: 1px solid var(--ec-ink); border-radius: 5px; color: var(--ec-ink); font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
 .ec-button:hover { background: var(--ec-surface); }
